@@ -6,89 +6,410 @@
 <title>Altea H. Sacro | BSIT Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050b24;--panel:#08183f;--cyan:#27d3ff;--blue:#2f6bff;--violet:#8a5cff;--ink:#e8f4ff;--muted:#a9c0e0;--cut:18px}
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:'Rajdhani',Arial,sans-serif;font-size:18px;color:var(--ink);overflow-x:hidden;
- background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 8%,#bfe6ff,transparent),radial-gradient(1.5px 1.5px at 66% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 12%,#bfe6ff,transparent),radial-gradient(1px 1px at 25% 40%,#fff,transparent),radial-gradient(1px 1px at 78% 46%,#fff,transparent),
- radial-gradient(ellipse at 15% 8%,#2a1a7a,transparent 45%),radial-gradient(ellipse at 90% 40%,#0b3b9a,transparent 45%),radial-gradient(ellipse at 50% 100%,#3a1a8a,transparent 55%),var(--bg);background-attachment:fixed}
-svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
-
-/* HEADER */
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 4%;
- background:rgba(5,11,36,.93);border-bottom:2px solid var(--cyan);box-shadow:0 0 22px rgba(39,211,255,.5)}
-.logo{display:flex;align-items:center;gap:12px;font:900 24px/1 'Orbitron',sans-serif}
-.logo small{display:block;font:600 13px 'Rajdhani',sans-serif;letter-spacing:3px;color:var(--muted);margin-top:3px}
-.chip{width:46px;height:46px;display:grid;place-items:center;border:2px solid var(--cyan);border-radius:8px;color:var(--cyan);font:700 15px 'Orbitron',sans-serif;box-shadow:0 0 14px var(--cyan),inset 0 0 12px rgba(39,211,255,.4)}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 18px;border:2px solid transparent;border-radius:30px}
-nav a.on,nav a:hover,nav a:focus-visible{border-color:var(--cyan);background:rgba(39,211,255,.12);box-shadow:0 0 14px rgba(39,211,255,.6);outline:none}
-nav svg{font-size:20px;color:var(--cyan)}
-.tag{color:var(--cyan);font-style:italic;font-weight:700;display:flex;align-items:center;gap:14px}
-.tag i{font:900 20px 'Orbitron',sans-serif;letter-spacing:-3px;color:var(--blue)}
-
-/* HERO */
-.hero{position:relative;min-height:540px;display:flex;align-items:center;justify-content:flex-end;padding:40px 5%;overflow:hidden}
-.cover{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;z-index:0;
- -webkit-mask-image:linear-gradient(to right,#000 68%,transparent 100%);mask-image:linear-gradient(to right,#000 68%,transparent 100%)}
-.hero-text{position:relative;z-index:2;width:min(600px,100%);text-align:right}
-.sub{color:var(--muted);font-style:italic;font-weight:600;letter-spacing:2px;font-size:20px}
-h1{font:900 clamp(32px,5.4vw,62px)/1.12 'Orbitron',sans-serif;font-style:italic;margin:6px 0 12px;text-shadow:0 0 26px rgba(47,107,255,1),0 0 6px rgba(255,255,255,.7)}
-.motto{color:var(--cyan);font-style:italic;font-weight:600;font-size:21px}
-.btn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:12px 34px;color:var(--ink);text-decoration:none;font:700 15px 'Orbitron',sans-serif;border:2px solid var(--cyan);border-radius:40px;background:rgba(39,211,255,.12);box-shadow:0 0 20px rgba(39,211,255,.65),inset 0 0 14px rgba(39,211,255,.3)}
-.btn:hover,.btn:focus-visible{background:var(--cyan);color:#021030;outline:none}
-.btn b{font-size:24px;letter-spacing:-4px}
-
-.hero{justify-content:space-between;flex-wrap:wrap;gap:20px}
-.hero-sticker{position:relative;z-index:1;flex:1 1 260px;text-align:center;font-size:clamp(110px,18vw,220px);line-height:1;filter:drop-shadow(0 0 30px rgba(39,211,255,.8));animation:bob 4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-14px)}}
-.avatar{width:100%;height:100%;display:grid;place-items:center;font-size:96px;border-radius:4px;background:radial-gradient(circle,#1b4bb8,#0a1a4a)}
-.st{font-size:36px;line-height:1;flex:none;filter:drop-shadow(0 0 8px rgba(39,211,255,.6))}
-/* PANELS */
-.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px;padding:30px 4% 20px;align-items:start}
-.pw{filter:drop-shadow(0 0 7px rgba(39,211,255,.6));scroll-margin-top:90px}
-.hud{position:relative;background:linear-gradient(135deg,var(--cyan),var(--blue) 55%,var(--violet));
- clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-.hud::before{content:"";position:absolute;inset:2px;background:linear-gradient(160deg,rgba(14,38,95,.96),rgba(6,17,52,.97));
- clip-path:polygon(calc(var(--cut) - 1px) 0,100% 0,100% calc(100% - var(--cut) + 1px),calc(100% - var(--cut) + 1px) 100%,0 100%,0 calc(var(--cut) - 1px))}
-.hud>*{position:relative}
-.hud .in{padding:20px 22px 24px}
-h2{display:flex;align-items:center;gap:12px;font:900 21px 'Orbitron',sans-serif;color:var(--cyan);text-shadow:0 0 12px rgba(39,211,255,.7);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(39,211,255,.4)}
-h2 svg{font-size:30px}
-
-.me{display:flex;gap:18px;flex-wrap:wrap}
-.frame{flex:none;width:210px;height:268px;padding:6px;border:2px solid var(--cyan);border-radius:8px;box-shadow:0 0 16px rgba(39,211,255,.7),inset 0 0 12px rgba(39,211,255,.4);background:#0a2a6a}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;border-radius:4px}
-.meta{flex:1 1 150px;min-width:0}
-.meta h3{font:700 22px 'Rajdhani',sans-serif}
-.course{color:var(--muted);font-weight:600;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(39,211,255,.35)}
-.meta p.r{display:flex;align-items:center;gap:10px;line-height:1.9;font-size:16px}
-.meta p.r svg{color:var(--cyan);font-size:20px}
-.bio{margin-top:16px;color:var(--ink);line-height:1.5;font-size:17px;border-top:1px solid rgba(39,211,255,.3);padding-top:12px}
-
-.rows{display:grid;gap:14px}
-.row{display:flex;align-items:center;gap:18px;padding:20px 22px;border:2px solid #1f4fb8;border-radius:16px;background:#0a1633;color:var(--ink);text-decoration:none;line-height:1.25;transition:.2s}
-.row .ic{font-size:38px;color:var(--cyan);flex:none}
-.rtitle{display:block;font-size:20px;font-weight:600;color:#fff}
-.rlinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px}
-.qlink{color:#8ea6d9;text-decoration:none;font-size:17px}
-.qlink:hover,.qlink:focus-visible{color:var(--cyan);text-decoration:underline;outline:none}
-.rlink{display:block;margin-top:10px;font-size:17px;color:#8ea6d9}
-.row:hover,.row:focus-visible{border-color:var(--cyan);background:#12295e;box-shadow:0 0 18px rgba(39,211,255,.6);outline:none}
-
-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 5% 34px;margin-top:10px;border-top:2px solid var(--cyan);box-shadow:0 -6px 24px rgba(39,211,255,.25);color:var(--muted)}
-footer b{font-family:'Orbitron',sans-serif;color:var(--cyan);letter-spacing:2px}
-.slogan{font:italic 700 24px 'Rajdhani',sans-serif;background:linear-gradient(90deg,var(--violet),var(--cyan) 50%,#ffd86a);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-@media(max-width:800px){
- header{justify-content:center}.tag{display:none}
- .hero{min-height:480px;justify-content:center}
- .cover{width:100%;height:100%;object-fit:cover;object-position:20% center;opacity:.5;-webkit-mask-image:none;mask-image:none}
- .hero-text{text-align:left}
- .panels{padding:24px 4%}
- .me{justify-content:center}
- footer{justify-content:center;text-align:center}
+:root {
+  --bg: #050b24;
+  --cyan: #27d3ff;
+  --blue: #2f6bff;
+  --violet: #8a5cff;
+  --ink: #e8f4ff;
+  --muted: #a9c0e0;
+  --cut: 18px;
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rajdhani', Arial, sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+  overflow-x: hidden;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 38% 8%, #bfe6ff, transparent),
+    radial-gradient(1.5px 1.5px at 66% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 12%, #bfe6ff, transparent),
+    radial-gradient(1px 1px at 25% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 46%, #fff, transparent),
+    radial-gradient(ellipse at 15% 8%, #2a1a7a, transparent 45%),
+    radial-gradient(ellipse at 90% 40%, #0b3b9a, transparent 45%),
+    radial-gradient(ellipse at 50% 100%, #3a1a8a, transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+svg.i {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 4%;
+  background: rgba(5, 11, 36, .93);
+  border-bottom: 2px solid var(--cyan);
+  box-shadow: 0 0 22px rgba(39, 211, 255, .5);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 900 24px/1 'Orbitron', sans-serif;
+}
+
+.logo small {
+  display: block;
+  font: 600 13px 'Rajdhani', sans-serif;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.chip {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--cyan);
+  border-radius: 8px;
+  color: var(--cyan);
+  font: 700 15px 'Orbitron', sans-serif;
+  box-shadow: 0 0 14px var(--cyan), inset 0 0 12px rgba(39, 211, 255, .4);
+}
+
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 8px 18px;
+  border: 2px solid transparent;
+  border-radius: 30px;
+}
+
+nav a.on,
+nav a:hover,
+nav a:focus-visible {
+  border-color: var(--cyan);
+  background: rgba(39, 211, 255, .12);
+  box-shadow: 0 0 14px rgba(39, 211, 255, .6);
+  outline: none;
+}
+
+nav svg { font-size: 20px; color: var(--cyan); }
+
+.tag {
+  color: var(--cyan);
+  font-style: italic;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tag i {
+  font: 900 20px 'Orbitron', sans-serif;
+  letter-spacing: -3px;
+  color: var(--blue);
+}
+
+.hero {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 5%;
+}
+
+.hero-sticker {
+  flex: 1 1 260px;
+  text-align: center;
+  font-size: clamp(110px, 18vw, 220px);
+  line-height: 1;
+  filter: drop-shadow(0 0 30px rgba(39, 211, 255, .8));
+  animation: bob 4s ease-in-out infinite;
+}
+
+@keyframes bob { 50% { transform: translateY(-14px); } }
+
+.hero-text {
+  width: min(600px, 100%);
+  text-align: right;
+}
+
+.sub {
+  color: var(--muted);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 20px;
+}
+
+h1 {
+  font: 900 clamp(32px, 5.4vw, 62px)/1.12 'Orbitron', sans-serif;
+  font-style: italic;
+  margin: 6px 0 12px;
+  text-shadow: 0 0 26px rgba(47, 107, 255, 1), 0 0 6px rgba(255, 255, 255, .7);
+}
+
+.motto {
+  color: var(--cyan);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 21px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding: 12px 34px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 700 15px 'Orbitron', sans-serif;
+  border: 2px solid var(--cyan);
+  border-radius: 40px;
+  background: rgba(39, 211, 255, .12);
+  box-shadow: 0 0 20px rgba(39, 211, 255, .65), inset 0 0 14px rgba(39, 211, 255, .3);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--cyan);
+  color: #021030;
+  outline: none;
+}
+
+.btn b { font-size: 24px; letter-spacing: -4px; }
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 26px;
+  padding: 30px 4% 20px;
+  align-items: start;
+}
+
+.pw {
+  filter: drop-shadow(0 0 7px rgba(39, 211, 255, .6));
+  scroll-margin-top: 90px;
+}
+
+.hud {
+  position: relative;
+  background: linear-gradient(135deg, var(--cyan), var(--blue) 55%, var(--violet));
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+.hud::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(160deg, rgba(14, 38, 95, .96), rgba(6, 17, 52, .97));
+  clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% calc(100% - var(--cut) + 1px), calc(100% - var(--cut) + 1px) 100%, 0 100%, 0 calc(var(--cut) - 1px));
+}
+
+.hud > * { position: relative; }
+.hud .in { padding: 20px 22px 24px; }
+
+.hud h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 900 21px 'Orbitron', sans-serif;
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(39, 211, 255, .7);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(39, 211, 255, .4);
+}
+
+.hud h2 svg { font-size: 30px; }
+
+.me { display: flex; gap: 18px; flex-wrap: wrap; }
+
+.frame {
+  flex: none;
+  width: 210px;
+  height: 268px;
+  padding: 6px;
+  border: 2px solid var(--cyan);
+  border-radius: 8px;
+  box-shadow: 0 0 16px rgba(39, 211, 255, .7), inset 0 0 12px rgba(39, 211, 255, .4);
+  background: #0a2a6a;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 96px;
+  border-radius: 4px;
+  background: radial-gradient(circle, #1b4bb8, #0a1a4a);
+}
+
+.meta { flex: 1 1 150px; min-width: 0; }
+.meta h3 { font: 700 22px 'Rajdhani', sans-serif; }
+
+.course {
+  color: var(--muted);
+  font-weight: 600;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(39, 211, 255, .35);
+}
+
+.meta p.r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.meta p.r svg { color: var(--cyan); font-size: 20px; }
+
+.bio {
+  margin-top: 16px;
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 17px;
+  border-top: 1px solid rgba(39, 211, 255, .3);
+  padding-top: 12px;
+}
+
+.rows { display: grid; gap: 14px; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 2px solid #1f4fb8;
+  border-radius: 16px;
+  background: #0a1633;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.25;
+  transition: .2s;
+}
+
+.row:hover,
+.row:focus-visible {
+  border-color: var(--cyan);
+  background: #12295e;
+  box-shadow: 0 0 18px rgba(39, 211, 255, .6);
+  outline: none;
+}
+
+.st {
+  font-size: 36px;
+  line-height: 1;
+  flex: none;
+  filter: drop-shadow(0 0 8px rgba(39, 211, 255, .6));
+}
+
+.rtitle { display: block; font-size: 20px; font-weight: 600; color: #fff; }
+.rlink { display: block; margin-top: 10px; font-size: 17px; color: #8ea6d9; }
+.rlinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+.qlink { color: #8ea6d9; text-decoration: none; font-size: 17px; }
+
+.qlink:hover,
+.qlink:focus-visible {
+  color: var(--cyan);
+  text-decoration: underline;
+  outline: none;
+}
+
+@media (max-width: 800px) {
+  header { justify-content: center; }
+  .tag { display: none; }
+  .hero { min-height: 480px; justify-content: center; }
+  .hero-text { text-align: left; }
+  .panels { padding: 24px 4%; }
+  .me { justify-content: center; }
+}
+
+.thankyou-section {
+  padding: 90px 20px;
+  text-align: center;
+  background: radial-gradient(circle at center, #182d69, #080d2c 60%, #030719);
+  border-top: 1px solid #00eaff88;
+}
+
+.thankyou-content {
+  max-width: 750px;
+  margin: auto;
+  padding: 40px 25px;
+  border: 1px solid #00eaff88;
+  border-radius: 25px;
+  background: #07152fbb;
+  box-shadow: 0 0 35px #007bff55;
+}
+
+.robot-sticker { font-size: 75px; animation: robotFloat 3s infinite ease-in-out; }
+@keyframes robotFloat { 50% { transform: translateY(-12px); } }
+
+.thankyou-label { color: #00eaff; letter-spacing: 4px; font-size: 12px; }
+
+.thankyou-content h1 {
+  font-size: clamp(42px, 8vw, 70px);
+  margin: 18px 0;
+  color: #55eaff;
+  text-shadow: 0 0 20px #00dfff;
+}
+
+.thankyou-content h2 {
+  font: 700 24px 'Rajdhani', Arial, sans-serif;
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+.thankyou-quote { color: #b88aff; font-size: 25px; font-weight: bold; margin-bottom: 25px; }
+.thankyou-message { color: #d1e3ff; line-height: 1.8; max-width: 550px; margin-left: auto; margin-right: auto; }
+
+.thankyou-line {
+  width: 65%;
+  height: 2px;
+  margin: 30px auto;
+  background: linear-gradient(90deg, transparent, #00eaff, #a56bff, transparent);
+}
+
+.thankyou-content h3 { color: #00eaff; margin-bottom: 18px; }
+.thankyou-content p { margin-top: 10px; }
+.sparkles { color: #a88aff; font-size: 25px; margin-top: 25px; letter-spacing: 12px; }
 </style>
 </head>
 <body>
@@ -99,239 +420,136 @@ footer b{font-family:'Orbitron',sans-serif;color:var(--cyan);letter-spacing:2px}
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol>
 <symbol id="i-mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
-<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="3.2 2.4" stroke-width="3.4"/></symbol>
-<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><circle cx="12" cy="13" r="1.5"/><path d="M12 7.5v4M10.8 14l-4.2 3.2M13.2 14l4.2 3.2"/></symbol>
-<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol>
-<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
 <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
-<symbol id="i-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 </defs></svg>
 
 <header>
- <div class="logo"><div class="chip">&lt;/&gt;</div><div>BSIT<small>PORTFOLIO</small></div></div>
- <nav>
-  <a href="#home" class="on"><svg class="i"><use href="#i-home"/></svg>HOME</a>
-  <a href="#about"><svg class="i"><use href="#i-user"/></svg>ABOUT</a>
-  <a href="#activities"><svg class="i"><use href="#i-mon"/></svg>ACTIVITIES</a>
-  <a href="#quizzes"><svg class="i"><use href="#i-check"/></svg>QUIZZES &amp; EXAMS</a>
- </nav>
- <div class="tag">Code &bull; Create &bull; Innovate <i>///</i></div>
+  <div class="logo">
+    <div class="chip">&lt;/&gt;</div>
+    <div>BSIT<small>PORTFOLIO</small></div>
+  </div>
+  <nav>
+    <a href="#home" class="on"><svg class="i"><use href="#i-home"/></svg>HOME</a>
+    <a href="#about"><svg class="i"><use href="#i-user"/></svg>ABOUT</a>
+    <a href="#activities"><svg class="i"><use href="#i-mon"/></svg>ACTIVITIES</a>
+    <a href="#quizzes"><svg class="i"><use href="#i-check"/></svg>QUIZZES &amp; EXAMS</a>
+  </nav>
+  <div class="tag">Code &bull; Create &bull; Innovate <i>///</i></div>
 </header>
 
-<!-- HOME -->
 <section class="hero" id="home">
- <div class="hero-sticker" aria-hidden="true">🤖✨</div>
- <div class="hero-text">
-  <p class="sub">BS INFORMATION TECHNOLOGY</p>
-  <h1>MY DIGITAL<br>LEARNING PORTFOLIO</h1>
-  <p class="motto">Explore &bull; Learn &bull; Build a Better Tomorrow</p>
-  <a href="#activities" class="btn">EXPLORE NOW <b>&raquo;</b></a>
- </div>
+  <div class="hero-sticker" aria-hidden="true">🤖✨</div>
+  <div class="hero-text">
+    <p class="sub">BS INFORMATION TECHNOLOGY</p>
+    <h1>MY DIGITAL<br>LEARNING PORTFOLIO</h1>
+    <p class="motto">Explore &bull; Learn &bull; Build a Better Tomorrow</p>
+    <a href="#activities" class="btn">EXPLORE NOW <b>&raquo;</b></a>
+  </div>
 </section>
 
 <main class="panels">
 
- <!-- ABOUT ME -->
- <div class="pw" id="about"><div class="hud"><div class="in">
-  <h2><svg class="i"><use href="#i-user"/></svg>ABOUT ME</h2>
-  <div class="me">
-   <div class="frame"><div class="avatar" aria-hidden="true">👩‍💻</div></div>
-   <div class="meta">
-    <h3>Altea H. Sacro</h3>
-    <p class="course">BS Information Technology</p>
-    <p class="r"><svg class="i"><use href="#i-user"/></svg>Section: ITD – 1C</p>
-    <p class="r"><svg class="i"><use href="#i-school"/></svg>School: CBSUA – Sipocot</p>
-    <p class="r"><svg class="i"><use href="#i-cal"/></svg>School Year: 2026–2027</p>
-   </div>
-  </div>
-  <p class="bio">I am a BS Information Technology student who is learning about computers, programming, and modern technology. This e-portfolio presents my activities, quizzes, and learning experiences throughout the school year.</p>
- </div></div></div>
+  <div class="pw" id="about"><div class="hud"><div class="in">
+    <h2><svg class="i"><use href="#i-user"/></svg>ABOUT ME</h2>
+    <div class="me">
+      <div class="frame"><div class="avatar" aria-hidden="true">👩‍💻</div></div>
+      <div class="meta">
+        <h3>Altea H. Sacro</h3>
+        <p class="course">BS Information Technology</p>
+        <p class="r"><svg class="i"><use href="#i-user"/></svg>Section: ITD – 1C</p>
+        <p class="r"><svg class="i"><use href="#i-school"/></svg>School: CBSUA – Sipocot</p>
+        <p class="r"><svg class="i"><use href="#i-cal"/></svg>School Year: 2026–2027</p>
+      </div>
+    </div>
+    <p class="bio">I am a BS Information Technology student who is learning about computers, programming, and modern technology. This e-portfolio presents my activities, quizzes, and learning experiences throughout the school year.</p>
+  </div></div></div>
 
- <!-- MY ACTIVITIES -->
- <div class="pw" id="activities"><div class="hud"><div class="in">
-  <h2><svg class="i"><use href="#i-folder"/></svg>MY ACTIVITIES</h2>
-  <div class="rows">
-   <!-- PASTE ACTIVITY 1 GOOGLE DRIVE LINK HERE -->
-   <a class="row" href="https://drive.google.com/file/d/1UcFDscOEkErKqRZlG-xBfU1CqZpDPTcP/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🧠</span><div><span class="rtitle">Activity 1 – Human Algorithm</span><span class="rlink">View Activity &#8599;</span></div></a>
-   <!-- PASTE ACTIVITY 2 GOOGLE DRIVE LINK HERE -->
-   <a class="row" href="https://drive.google.com/file/d/16zeNyd-GMYjxSeiScmudL_kG1zTUGbu7/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🚀</span><div><span class="rtitle">Activity 2 – The Evolution of Computing Technology</span><span class="rlink">View Activity &#8599;</span></div></a>
-   <!-- PASTE SPREADSHEET GOOGLE DRIVE LINK HERE -->
-   <a class="row" href="https://docs.google.com/spreadsheets/d/1ncYXI6pXr_0JHyHWX44iguZAof_ZMPVd/edit?usp=drivesdk&amp;ouid=113899262555109304018&amp;rtpof=true&amp;sd=true" target="_blank"><span class="st" aria-hidden="true">📊</span><div><span class="rtitle">Activity 2 – Spreadsheet</span><span class="rlink">View Spreadsheet &#8599;</span></div></a>
-   <!-- PASTE ACTIVITY 3.1 GOOGLE DRIVE LINK HERE -->
-   <a class="row" href="https://drive.google.com/file/d/1I3j6ij3kvGoXNEC_hD3W1I9P-31RMLZA/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🧩</span><div><span class="rtitle">Activity 3.1 – Computer Organization</span><span class="rlink">View Activity &#8599;</span></div></a>
-   <!-- PASTE ACTIVITY 3.2 GOOGLE DRIVE LINK HERE -->
-   <a class="row" href="https://docs.google.com/presentation/d/1zo5MulqR9eQkU3riHzvwf4FB1GCs8-Db/edit?usp=drivesdk&amp;ouid=113899262555109304018&amp;rtpof=true&amp;sd=true" target="_blank"><span class="st" aria-hidden="true">🎞️</span><div><span class="rtitle">Activity 3.2 – Computing Technology Presentation</span><span class="rlink">View Presentation &#8599;</span></div></a>
-   <!-- PASTE ACTIVITY 4 GOOGLE DRIVE LINK HERE -->
-   <a class="row" href="https://docs.google.com/document/d/19GfL3dT_L-aHWsIVdRVhf-RWWk8b2Yos/edit?usp=drivesdk&amp;ouid=113899262555109304018&amp;rtpof=true&amp;sd=true" target="_blank"><span class="st" aria-hidden="true">⌨️</span><div><span class="rtitle">Activity 4 – Workstation</span><span class="rlink">View Activity &#8599;</span></div></a>
-   <!-- PASTE ACTIVITY 5 GOOGLE DRIVE LINK HERE -->
-   <a class="row" href="https://drive.google.com/file/d/18LhbrtN4QSLxHI7rHb8O7pcrPcAvz3rz/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🌐</span><div><span class="rtitle">Activity 5 – Topology</span><span class="rlink">View Activity &#8599;</span></div></a>
-   <!-- PROJECT MINI CAPSTONE -->
-   <a class="row" href="https://drive.google.com/file/d/1aVES52QS4qOYngvl2A99GsHATXxMWJr3/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🏆</span><div><span class="rtitle">Project – Mini Capstone</span><span class="rlink">View Project &#8599;</span></div></a>
-  </div>
- </div></div></div>
+  <div class="pw" id="activities"><div class="hud"><div class="in">
+    <h2><svg class="i"><use href="#i-folder"/></svg>MY ACTIVITIES</h2>
+    <div class="rows">
+      <a class="row" href="https://drive.google.com/file/d/1UcFDscOEkErKqRZlG-xBfU1CqZpDPTcP/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🧠</span><div><span class="rtitle">Activity 1 – Human Algorithm</span><span class="rlink">View Activity &#8599;</span></div></a>
+      <a class="row" href="https://drive.google.com/file/d/16zeNyd-GMYjxSeiScmudL_kG1zTUGbu7/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🚀</span><div><span class="rtitle">Activity 2 – The Evolution of Computing Technology</span><span class="rlink">View Activity &#8599;</span></div></a>
+      <a class="row" href="https://docs.google.com/spreadsheets/d/1ncYXI6pXr_0JHyHWX44iguZAof_ZMPVd/edit?usp=drivesdk&amp;ouid=113899262555109304018&amp;rtpof=true&amp;sd=true" target="_blank"><span class="st" aria-hidden="true">📊</span><div><span class="rtitle">Activity 2 – Spreadsheet</span><span class="rlink">View Spreadsheet &#8599;</span></div></a>
+      <a class="row" href="https://drive.google.com/file/d/1I3j6ij3kvGoXNEC_hD3W1I9P-31RMLZA/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🧩</span><div><span class="rtitle">Activity 3.1 – Computer Organization</span><span class="rlink">View Activity &#8599;</span></div></a>
+      <a class="row" href="https://docs.google.com/presentation/d/1zo5MulqR9eQkU3riHzvwf4FB1GCs8-Db/edit?usp=drivesdk&amp;ouid=113899262555109304018&amp;rtpof=true&amp;sd=true" target="_blank"><span class="st" aria-hidden="true">🎞️</span><div><span class="rtitle">Activity 3.2 – Computing Technology Presentation</span><span class="rlink">View Presentation &#8599;</span></div></a>
+      <a class="row" href="https://docs.google.com/document/d/19GfL3dT_L-aHWsIVdRVhf-RWWk8b2Yos/edit?usp=drivesdk&amp;ouid=113899262555109304018&amp;rtpof=true&amp;sd=true" target="_blank"><span class="st" aria-hidden="true">⌨️</span><div><span class="rtitle">Activity 4 – Workstation</span><span class="rlink">View Activity &#8599;</span></div></a>
+      <a class="row" href="https://drive.google.com/file/d/18LhbrtN4QSLxHI7rHb8O7pcrPcAvz3rz/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🌐</span><div><span class="rtitle">Activity 5 – Topology</span><span class="rlink">View Activity &#8599;</span></div></a>
+      <a class="row" href="https://drive.google.com/file/d/1aVES52QS4qOYngvl2A99GsHATXxMWJr3/view?usp=drivesdk" target="_blank"><span class="st" aria-hidden="true">🏆</span><div><span class="rtitle">Project – Mini Capstone</span><span class="rlink">View Project &#8599;</span></div></a>
+    </div>
+  </div></div></div>
 
- <!-- QUIZZES & EXAMS -->
- <div class="pw" id="quizzes"><div class="hud"><div class="in">
-  <h2><svg class="i"><use href="#i-check"/></svg>QUIZZES &amp; EXAMS</h2>
-  <div class="rows">
-   <!-- QUIZ LINKS -->
-   <div class="row"><span class="st" aria-hidden="true">⚡</span><div><span class="rtitle">Quiz</span><span class="rlinks"><a class="qlink" href="https://drive.google.com/file/d/1kvcUuGRNobT0CrPEVTtpDFLLT-65YG3K/view?usp=drivesdk" target="_blank">Quiz 1 &#8599;</a><a class="qlink" href="https://drive.google.com/file/d/1meGD6Eb_-LEC-HMJYmhybYo1LYVaqnPg/view?usp=drivesdk" target="_blank">Quiz 2 – Page 1 &#8599;</a><a class="qlink" href="https://drive.google.com/file/d/1dnk1ghHfQlzWlruswq5QyvD343xI1SNO/view?usp=drivesdk" target="_blank">Quiz 2 – Page 2 &#8599;</a></span></div></div>
-   <!-- MID-TERM EXAM LINKS -->
-   <div class="row"><span class="st" aria-hidden="true">🎯</span><div><span class="rtitle">Mid-term Exam</span><span class="rlinks"><a class="qlink" href="https://drive.google.com/file/d/1ZZjQ0LcgvnZnz7aMR1MpVqgLhRe_XbSf/view?usp=drivesdk" target="_blank">Page 1 &#8599;</a><a class="qlink" href="https://drive.google.com/file/d/1BvEHq41CB11f1gjGCZ3eDqFKHpk-WK-e/view?usp=drivesdk" target="_blank">Page 2 &#8599;</a></span></div></div>
-  </div>
- </div></div></div>
+  <div class="pw" id="quizzes"><div class="hud"><div class="in">
+    <h2><svg class="i"><use href="#i-check"/></svg>QUIZZES &amp; EXAMS</h2>
+    <div class="rows">
+      <div class="row"><span class="st" aria-hidden="true">⚡</span><div><span class="rtitle">Quiz</span><span class="rlinks"><a class="qlink" href="https://drive.google.com/file/d/1kvcUuGRNobT0CrPEVTtpDFLLT-65YG3K/view?usp=drivesdk" target="_blank">Quiz 1 &#8599;</a><a class="qlink" href="https://drive.google.com/file/d/1meGD6Eb_-LEC-HMJYmhybYo1LYVaqnPg/view?usp=drivesdk" target="_blank">Quiz 2 – Page 1 &#8599;</a><a class="qlink" href="https://drive.google.com/file/d/1dnk1ghHfQlzWlruswq5QyvD343xI1SNO/view?usp=drivesdk" target="_blank">Quiz 2 – Page 2 &#8599;</a></span></div></div>
+      <div class="row"><span class="st" aria-hidden="true">🎯</span><div><span class="rtitle">Mid-term Exam</span><span class="rlinks"><a class="qlink" href="https://drive.google.com/file/d/1ZZjQ0LcgvnZnz7aMR1MpVqgLhRe_XbSf/view?usp=drivesdk" target="_blank">Page 1 &#8599;</a><a class="qlink" href="https://drive.google.com/file/d/1BvEHq41CB11f1gjGCZ3eDqFKHpk-WK-e/view?usp=drivesdk" target="_blank">Page 2 &#8599;</a></span></div></div>
+    </div>
+  </div></div></div>
 
 </main>
 
-<!-- THANK YOU SECTION -->
 <section id="thankyou" class="thankyou-section">
-
-    <div class="thankyou-content">
-
-        <div class="robot-sticker">🤖✨</div>
-
-        <p class="thankyou-label">END OF MY DIGITAL JOURNEY</p>
-
-        <h1>THANK YOU!</h1>
-
-        <h2>For Exploring My Digital World</h2>
-
-        <p class="thankyou-quote">
-            "Dream Big. Code Bigger."
-        </p>
-
-        <p class="thankyou-message">
-            Every line of code is a step toward something greater.
-            This is not the end, but the beginning of my journey
-            in the world of technology.
-        </p>
-
-        <div class="thankyou-line"></div>
-
-        <h3>THANK YOU FOR VISITING MY E-PORTFOLIO!</h3>
-
-        <p>Altea H. Sacro</p>
-        <p>BS Information Technology | ITD – 1C</p>
-        <p>CBSUA – Sipocot</p>
-
-        <div class="sparkles">✦ ✧ ★ ✧ ✦</div>
-
-    </div>
-
+  <div class="thankyou-content">
+    <div class="robot-sticker">🤖✨</div>
+    <p class="thankyou-label">END OF MY DIGITAL JOURNEY</p>
+    <h1>THANK YOU!</h1>
+    <h2>For Exploring My Digital World</h2>
+    <p class="thankyou-quote">"Dream Big. Code Bigger."</p>
+    <p class="thankyou-message">Every line of code is a step toward something greater. This is not the end, but the beginning of my journey in the world of technology.</p>
+    <div class="thankyou-line"></div>
+    <h3>THANK YOU FOR VISITING MY E-PORTFOLIO!</h3>
+    <p>Altea H. Sacro</p>
+    <p>BS Information Technology | ITD – 1C</p>
+    <p>CBSUA – Sipocot</p>
+    <div class="sparkles">✦ ✧ ★ ✧ ✦</div>
+  </div>
 </section>
 
-<style>
-.thankyou-section {
-    padding: 90px 20px;
-    text-align: center;
-    background:
-        radial-gradient(circle at center,
-        #182d69, #080d2c 60%, #030719);
-    border-top: 1px solid #00eaff88;
-}
-
-.thankyou-content {
-    max-width: 750px;
-    margin: auto;
-    padding: 40px 25px;
-    border: 1px solid #00eaff88;
-    border-radius: 25px;
-    background: #07152fbb;
-    box-shadow: 0 0 35px #007bff55;
-}
-
-.robot-sticker {
-    font-size: 75px;
-    animation: robotFloat 3s infinite ease-in-out;
-}
-
-@keyframes robotFloat {
-    50% { transform: translateY(-12px); }
-}
-
-.thankyou-label {
-    color: #00eaff;
-    letter-spacing: 4px;
-    font-size: 12px;
-}
-
-.thankyou-content h1 {
-    font-size: clamp(42px, 8vw, 70px);
-    margin: 18px 0;
-    color: #55eaff;
-    text-shadow: 0 0 20px #00dfff;
-}
-
-.thankyou-content h2 {
-    color: white;
-    margin-bottom: 25px;
-    display: block;
-    border: 0;
-    padding: 0;
-    text-shadow: none;
-    font: 700 24px 'Rajdhani', Arial, sans-serif;
-}
-
-.thankyou-quote {
-    color: #b88aff;
-    font-size: 25px;
-    font-weight: bold;
-    margin: 25px 0;
-}
-
-.thankyou-message {
-    color: #d1e3ff;
-    line-height: 1.8;
-    max-width: 550px;
-    margin: auto;
-}
-
-.thankyou-line {
-    width: 65%;
-    height: 2px;
-    margin: 30px auto;
-    background: linear-gradient(
-        90deg, transparent, #00eaff, #a56bff, transparent
-    );
-}
-
-.thankyou-content h3 {
-    color: #00eaff;
-    margin-bottom: 18px;
-}
-
-.thankyou-content p {
-    margin-top: 10px;
-}
-
-.sparkles {
-    color: #a88aff;
-    font-size: 25px;
-    margin-top: 25px;
-    letter-spacing: 12px;
-}
-</style>
-
 <script>
-/* Live snow */
-(function(){
- if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,f=[],t=0;
- function size(){W=c.width=innerWidth;H=c.height=innerHeight;
-  var n=Math.min(130,Math.floor(W/9));f=[];
-  for(var i=0;i<n;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.9+.4,p:Math.random()*6.28})}
- function draw(){t+=.01;x.clearRect(0,0,W,H);
-  for(var i=0;i<f.length;i++){var s=f[i];s.y+=s.s;s.x+=Math.sin(t+s.p)*.5;
-   if(s.y>H+5){s.y=-5;s.x=Math.random()*W}
-   x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fillStyle='rgba(225,243,255,'+(.45+s.r/6)+')';x.shadowColor='#9fe6ff';x.shadowBlur=6;x.fill()}
-  requestAnimationFrame(draw)}
- addEventListener('resize',size);size();draw();
-})();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let width, height, flakes = [], time = 0;
+
+  function resize() {
+    width = canvas.width = innerWidth;
+    height = canvas.height = innerHeight;
+    const count = Math.min(130, Math.floor(width / 9));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.6 + .8,
+      speed: Math.random() * .9 + .4,
+      phase: Math.random() * 6.28
+    }));
+  }
+
+  function animate() {
+    time += .01;
+    ctx.clearRect(0, 0, width, height);
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.x += Math.sin(time + f.phase) * .5;
+      if (f.y > height + 5) {
+        f.y = -5;
+        f.x = Math.random() * width;
+      }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(225,243,255,' + (.45 + f.r / 6) + ')';
+      ctx.shadowColor = '#9fe6ff';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+    }
+    requestAnimationFrame(animate);
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  animate();
+}
 </script>
 </body>
 </html>
